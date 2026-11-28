@@ -1,0 +1,18 @@
+[project]
+name = "web-java-spring"
+type = "web"
+stack = "java"
+template = "spring"
+ci = "github"
+language = "java"
+
+[source_host]
+kind = "github"
+repo = "actionplatform-playground/web-java-spring"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
+
+[gitflow.protection]
+enforce = true

@@ -1,0 +1,32 @@
+# web-java-spring
+
+## Run
+
+```bash
+mvn -B spring-boot:run          # http://localhost:8000/health
+```
+
+## Test / lint
+
+```bash
+mvn -B verify                   # tests + checkstyle
+```
+
+## Layout
+
+Five layers; each one depends only on the ones below it.
+
+```
+src/main/java/com/actionplatformplayground/web_java_spring/
+├── Application.java   Spring Boot entry point · Version.java
+├── api/               HTTP only — controllers; HealthController, v1/ItemsController
+├── dto/               records that cross the HTTP boundary
+├── service/           business rules; throw DomainException; no web imports
+├── repository/        data access — one class per store, one method per query
+└── core/              DomainException (+ NotFound, Validation, Conflict), ApiExceptionHandler
+src/test/java/…/
+├── service/           rules, with a repository and no HTTP
+└── api/               contract through MockMvc
+```
+
+`api` calls `service`, never a repository. Services throw `DomainException` subclasses; `core/ApiExceptionHandler` answers `{"detail": {"code", "message", "field"}}`. The in-memory `ItemRepository` is the placeholder for a database or an external API.
