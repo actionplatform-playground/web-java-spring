@@ -13,7 +13,7 @@
 
   <groupId>com.actionplatformplayground.web_java_spring</groupId>
   <artifactId>web-java-spring</artifactId>
-  <version>0.2.0</version>
+  <version>0.2.1</version>
   <packaging>jar</packaging>
 
   <name>web-java-spring</name>
